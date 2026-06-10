@@ -1,0 +1,10 @@
+# Secrets and configuration files
+secrets.h
+.env
+
+# Arduino build artifacts
+build/
+*.hex
+*.elf
+*.bin
+*.out

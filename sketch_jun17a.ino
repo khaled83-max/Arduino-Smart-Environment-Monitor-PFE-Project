@@ -3,6 +3,7 @@
 #include <PubSubClient.h>
 #include <DHT.h>
 #include <SoftwareSerial.h>
+#include "secrets.h"
 
 #define DHTPIN 3
 #define DHTTYPE DHT22
@@ -10,9 +11,9 @@
 
 DHT dht(DHTPIN, DHTTYPE);
 
-byte mac[] = { 0x00, 0x1A, 0x2B, 0x3C, 0x4D, 0x5E };
-IPAddress ip(192, 168, 0, 101);
-IPAddress mqttServer(192, 168, 0, 100);
+byte mac[] = SECRET_MAC;
+IPAddress ip(SECRET_IP);
+IPAddress mqttServer(SECRET_MQTT_SERVER);
 
 EthernetClient ethClient;
 PubSubClient client(ethClient);
@@ -26,7 +27,7 @@ const char* mqttTopicAlertHumidite = "alerts/humidite";
 
 // SIM900A configuration
 SoftwareSerial sim900(7, 8); // TX, RX
-const char* phoneNumber = "+21652800509"; // Remplace par ton numéro
+const char* phoneNumber = SECRET_PHONE_NUMBER; // Remplace par ton numéro
 
 // Flags pour éviter les envois multiples
 bool tempAlertSent = false;
